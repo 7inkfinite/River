@@ -5,7 +5,7 @@ import { RiverCTA } from "./RiverCTA.tsx"
 import { RiverResultsRoot } from "./RiverResultsRoot.tsx"
 import { SignUpModal } from "./AuthComponents.tsx"
 
-function RiverAppContent({ backgroundImage }: { backgroundImage?: string }) {
+function RiverAppContent() {
     const { isAuthenticated, authReady, showSignUpModal, closeSignUpModal, isClaiming, lastClaimCount, userName } = useAuthGate()
     const isFormPage = typeof window !== "undefined" && window.location.pathname === "/form"
 
@@ -48,17 +48,16 @@ function RiverAppContent({ backgroundImage }: { backgroundImage?: string }) {
                     isClaiming={isClaiming}
                     claimedCount={lastClaimCount}
                     userName={userName}
-                    backgroundImage={backgroundImage}
                 />
             )}
         </>
     )
 }
 
-export function RiverAppRoot({ backgroundImage }: { backgroundImage?: string }) {
+export function RiverAppRoot() {
     return (
         <AuthGateProvider>
-            <RiverAppContent backgroundImage={backgroundImage} />
+            <RiverAppContent />
         </AuthGateProvider>
     )
 }

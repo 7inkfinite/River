@@ -5,7 +5,7 @@ import { SignUpModal } from "./AuthComponents.tsx"
  * SignUpModalPreview - Preview component for the SignUpModal
  * Shows the signup/signin form for design iteration
  */
-export function SignUpModalPreview({ backgroundImage }: { backgroundImage?: string }) {
+export function SignUpModalPreview() {
     const [showModal, setShowModal] = React.useState(true)
 
     return (
@@ -55,7 +55,6 @@ export function SignUpModalPreview({ backgroundImage }: { backgroundImage?: stri
                     isAuthenticated={false}
                     isClaiming={false}
                     claimedCount={0}
-                    backgroundImage={backgroundImage}
                 />
             )}
         </div>

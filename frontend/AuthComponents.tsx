@@ -286,14 +286,12 @@ export function SignUpModal({
     claimedCount,
     isClaiming,
     userName,
-    backgroundImage,
 }: {
     onClose: () => void
     isAuthenticated?: boolean
     claimedCount?: number | null
     isClaiming?: boolean
     userName?: string | null
-    backgroundImage?: string
 }) {
     const [mode, setMode] = React.useState<"signup" | "signin">("signup")
     const hasInteracted = React.useRef(false)
@@ -441,37 +439,25 @@ export function SignUpModal({
     }, [onClose])
 
     // Lock scroll on background page elements when modal is open
-    // Preserves scroll position and excludes the modal itself
+    // Uses position:fixed technique to prevent scroll-to-top jump
     const modalRef = React.useRef<HTMLDivElement>(null)
     React.useEffect(() => {
-        const locked: { el: HTMLElement; prev: string; scrollTop: number }[] = []
-        const modalEl = modalRef.current
-        const allElements = document.querySelectorAll("*")
-        allElements.forEach((el) => {
-            if (!(el instanceof HTMLElement)) return
-            // Skip the modal and anything inside it — modal needs to scroll
-            if (modalEl && (el === modalEl || modalEl.contains(el))) return
-            const style = window.getComputedStyle(el)
-            const ov = style.overflowY
-            if (ov === "auto" || ov === "scroll") {
-                locked.push({ el, prev: el.style.overflowY, scrollTop: el.scrollTop })
-                el.style.overflowY = "hidden"
-            }
-        })
-        const bodyPrev = document.body.style.overflow
-        const htmlPrev = document.documentElement.style.overflow
-        const bodyScrollTop = document.documentElement.scrollTop || document.body.scrollTop
-        document.body.style.overflow = "hidden"
-        document.documentElement.style.overflow = "hidden"
+        const scrollY = window.scrollY
+        const bodyStyle = document.body.style
+        const prevPosition = bodyStyle.position
+        const prevTop = bodyStyle.top
+        const prevWidth = bodyStyle.width
+        const prevOverflow = bodyStyle.overflow
+        bodyStyle.position = "fixed"
+        bodyStyle.top = `-${scrollY}px`
+        bodyStyle.width = "100%"
+        bodyStyle.overflow = "hidden"
         return () => {
-            locked.forEach(({ el, prev, scrollTop }) => {
-                el.style.overflowY = prev
-                el.scrollTop = scrollTop
-            })
-            document.body.style.overflow = bodyPrev
-            document.documentElement.style.overflow = htmlPrev
-            document.documentElement.scrollTop = bodyScrollTop
-            document.body.scrollTop = bodyScrollTop
+            bodyStyle.position = prevPosition
+            bodyStyle.top = prevTop
+            bodyStyle.width = prevWidth
+            bodyStyle.overflow = prevOverflow
+            window.scrollTo(0, scrollY)
         }
     }, [])
 
@@ -529,7 +515,7 @@ export function SignUpModal({
                     boxSizing: "border-box",
                     width: "100%",
                     maxWidth: 520,
-                    height: "80vh",
+                    maxHeight: "80vh",
                     overflowY: "auto",
                     display: "flex",
                     flexDirection: "column",
@@ -587,44 +573,32 @@ export function SignUpModal({
                     .river-modal {
                         padding: 48px 40px 40px !important;
                     }
+                    .river-modal::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        min-height: 100%;
+                        background-image: radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1px);
+                        background-size: 6px 6px;
+                        mask-image: radial-gradient(ellipse at center, transparent 20%, black 100%);
+                        -webkit-mask-image: radial-gradient(ellipse at center, transparent 20%, black 100%);
+                        pointer-events: none;
+                        z-index: 0;
+                        border-radius: inherit;
+                    }
                     @media (max-width: 480px) {
                         .river-modal {
                             padding: 32px 20px 28px !important;
                             gap: 24px !important;
                             border-radius: 20px !important;
-                            height: 80vh !important;
+                            max-height: 80vh !important;
                         }
                     }
                 `}</style>
 
-                {/* Decorative Background Image — clipping wrapper prevents scroll expansion */}
-                {backgroundImage && (
-                    <div
-                        style={{
-                            position: "absolute",
-                            inset: 0,
-                            overflow: "hidden",
-                            pointerEvents: "none",
-                            zIndex: 0,
-                            borderRadius: "inherit",
-                        }}
-                    >
-                        <img
-                            src={backgroundImage}
-                            alt=""
-                            style={{
-                                position: "absolute",
-                                bottom: "-30%",
-                                right: "-70%",
-                                width: "220%",
-                                height: "auto",
-                                transform: "rotate(37deg)",
-                                transformOrigin: "center center",
-                                opacity: 0.25,
-                            }}
-                        />
-                    </div>
-                )}
 
                 {/* Close Button */}
                 <button
@@ -722,10 +696,10 @@ export function SignUpModal({
                         {/* Title - "Join River" */}
                         <div
                             style={{
-                                fontFamily: '"Inter", "Inter Placeholder", sans-serif',
+                                fontFamily: '"Cormorant", serif',
                                 fontSize: "clamp(28px, 6vw, 36px)",
                                 fontWeight: 400,
-                                color: colors.river,
+                                color: "#3C82F6",
                                 textAlign: "center",
                                 position: "relative",
                                 zIndex: 1,
