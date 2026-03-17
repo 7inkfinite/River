@@ -1,5 +1,4 @@
 import * as React from "react"
-import { addPropertyControls, ControlType } from "framer"
 import { SignUpModal } from "./AuthComponents.tsx"
 import { useAuthGate, AuthGateProvider } from "./AuthGate.tsx"
 
@@ -14,7 +13,7 @@ import { useAuthGate, AuthGateProvider } from "./AuthGate.tsx"
  * Note: When used inside RiverAppRoot, the modal is centralized there.
  *       When used standalone in Framer, modal renders locally.
  */
-function SignUpCTAInner({ backgroundImage }: { backgroundImage?: string }) {
+function SignUpCTAInner() {
     const { isAuthenticated, showSignUpModal, openSignUpModal, closeSignUpModal, isClaiming, lastClaimCount, userName } = useAuthGate()
     const [isHover, setHover] = React.useState(false)
     const [isPressed, setPressed] = React.useState(false)
@@ -119,7 +118,6 @@ function SignUpCTAInner({ backgroundImage }: { backgroundImage?: string }) {
                     isClaiming={isClaiming}
                     claimedCount={lastClaimCount}
                     userName={userName ?? undefined}
-                    backgroundImage={backgroundImage}
                 />
             )}
         </>
@@ -130,17 +128,10 @@ function SignUpCTAInner({ backgroundImage }: { backgroundImage?: string }) {
  * SignUpCTA - Exported component wrapped with AuthGateProvider
  * This makes it self-contained for Framer where components are rendered in isolation
  */
-export function SignUpCTA({ backgroundImage }: { backgroundImage?: string }) {
+export function SignUpCTA() {
     return (
         <AuthGateProvider>
-            <SignUpCTAInner backgroundImage={backgroundImage} />
+            <SignUpCTAInner />
         </AuthGateProvider>
     )
 }
-
-addPropertyControls(SignUpCTA, {
-    backgroundImage: {
-        type: ControlType.Image,
-        title: "Modal BG Image",
-    },
-})

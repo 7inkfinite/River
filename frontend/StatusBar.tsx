@@ -43,27 +43,33 @@ export function StatusBar({
         <div
             style={{
                 position: "fixed",
-                top: 0,
+                top: 12,
                 left: 0,
                 right: 0,
-                height: 64,
-                backgroundColor: "#FAF8F0",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 zIndex: 100,
             }}
         >
-            {/* Inner container aligned with content */}
+            {/* Frosted glass pill */}
             <div
                 style={{
-                    width: "100%",
-                    maxWidth: 1360,
-                    padding: "0 clamp(20px, 4vw, 60px)",
+                    width: "calc(100% - 40px)",
+                    maxWidth: 654,
+                    margin: "0 20px",
+                    padding: "12px 20px",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
                     boxSizing: "border-box",
+                    borderRadius: 73,
+                    border: "none",
+                    borderBottom: "0.5px solid #EBEAD3",
+                    backgroundColor: "rgba(163, 204, 196, 0.15)",
+                    boxShadow: "0px 2px 2px rgba(0, 0, 0, 0.1)",
+                    backdropFilter: "blur(6px)",
+                    WebkitBackdropFilter: "blur(6px)",
                 }}
             >
                 {/* Home - expands to show "Home" label on hover */}
@@ -82,7 +88,7 @@ export function StatusBar({
                         padding: homeHover ? "0 12px" : 0,
                         borderRadius: 24,
                         border: "none",
-                        backgroundColor: homeHover ? "#F5F0DE" : "#FAF8F0",
+                        backgroundColor: homeHover ? "rgba(218, 220, 182, 0.5)" : "transparent",
                         cursor: "pointer",
                         overflow: "hidden",
                         whiteSpace: "nowrap" as const,
@@ -177,8 +183,8 @@ export function StatusBar({
                             borderRadius: 24,
                             border: "none",
                             backgroundColor: logoutHover
-                                ? "#F5F0DE"
-                                : "#FAF8F0",
+                                ? "rgba(218, 220, 182, 0.5)"
+                                : "transparent",
                             cursor: "pointer",
                             overflow: "hidden",
                             whiteSpace: "nowrap" as const,

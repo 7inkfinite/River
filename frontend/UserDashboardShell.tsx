@@ -17,7 +17,7 @@ import { RiverLoader } from "./RiverLoader.tsx"
  * - Shows sign-in prompt if not authenticated
  * - Shows loading while auth/claim is in progress
  */
-export function UserDashboardShell({ backgroundImage }: { backgroundImage?: string }) {
+export function UserDashboardShell() {
     const {
         isAuthenticated,
         authReady,
@@ -117,7 +117,6 @@ export function UserDashboardShell({ backgroundImage }: { backgroundImage?: stri
                     isClaiming={isClaiming}
                     claimedCount={lastClaimCount}
                     userName={user?.user_metadata?.full_name}
-                    backgroundImage={backgroundImage}
                 />}
             </div>
         )
